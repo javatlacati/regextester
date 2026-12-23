@@ -6,7 +6,7 @@ environment:
 
 # install required tools (maven, secure-file, encrypted files)
 install:
-  - mvn -N wrapper:wrapper -Dmaven=3.9.9 -B
+  - mvn -N wrapper:wrapper -Dmaven=3.9.9 -B -ntp
 #  - cmd: echo %JAVA_HOME%
 #  - cmd: echo %M2_HOME%
 

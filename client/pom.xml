@@ -40,10 +40,15 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>3.13.0</version>
                 <configuration>
-                    <source>8</source>
-                    <target>8</target>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.netbeans.html</groupId>
+                            <artifactId>net.java.html.json</artifactId>
+                            <version>${net.java.html.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
             <plugin>
@@ -137,7 +142,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.10</version>
+                <version>0.8.16</version>
                 <executions>
                     <execution>
                         <goals>
@@ -374,9 +379,9 @@
             <id>browser-presenter</id>
             <dependencies>
                 <dependency>
-                    <groupId>com.dukescript.presenters</groupId>
+                    <groupId>org.netbeans.html</groupId>
                     <artifactId>browser</artifactId>
-                    <version>${presenters.version}</version>
+                    <version>${net.java.html.version}</version>
                     <scope>runtime</scope>
                 </dependency>
             </dependencies>
