@@ -24,6 +24,6 @@ public class JsInteractionTest {
     @Test
     public void openWebBrowser() {
         final PlatformServices services = new PlatformServices();
-        services.openWebBrowser("https://wiki.openjdk.java.net/display/Nashorn/Nashorn+extensions");
+        services.openWebBrowser("https://wiki.openjdk.org/spaces/Nashorn/pages/17957105/Nashorn+extensions");
     }
 }
