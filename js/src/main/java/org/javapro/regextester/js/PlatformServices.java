@@ -55,4 +55,42 @@ public class PlatformServices {
         }
         return allPossibilities;
     }
+
+    /** Makes sure {@code confirm} function is defined. Used from unit tests.
+     */
+    @JavaScriptBody(args = {},
+            body = "\n"
+                    + "if (typeof confirm === 'undefined') {\n"
+                    + "  confirm = function(ignore) {\n"
+                    + "    return true;\n"
+                    + "  }\n"
+                    + "}\n"
+    )
+    static native void installConfirmPolyfill();
+
+
+    /**
+     * Shows confirmation dialog to the user.
+     *
+     * @param msg the message
+     * @param callback called back when the use accepts (can be null)
+     */
+//    public void confirmByUser(String msg, Runnable callback) {
+//        confirmImpl(msg, callback);
+//    }
+
+    /**
+     * Shows confirmation dialog to the user.
+     *
+     * @param msg the message
+     * @param callback called back when the use accepts (can be null)
+     */
+//    @JavaScriptBody(
+//            args = {"msg", "callback"},
+//            javacall = true,
+//            body = "if (confirm(msg)) {\n"
+//                    + "  callback.@java.lang.Runnable::run()();\n"
+//                    + "}\n"
+//    )
+//    static native void confirmImpl(String msg, Runnable callback);
 }
