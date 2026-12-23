@@ -30,7 +30,7 @@
         <enforcer.fail>false</enforcer.fail>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <nashorn.version>15.4</nashorn.version>
-        <idea.version>2021.1.2</idea.version>
+        <idea.version>2026.3.2</idea.version>
     </properties>
     <dependencyManagement>
         <dependencies>

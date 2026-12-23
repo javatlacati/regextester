@@ -104,8 +104,6 @@
 
     <!--avalible if java language support is installed-->
     <depends>com.intellij.modules.java</depends>
-    <depends>com.intellij.javafx</depends>
-
 
     <extensions defaultExtensionNs="com.intellij">
         <toolWindow id="Java Regex Tester" secondary="true" anchor="bottom"

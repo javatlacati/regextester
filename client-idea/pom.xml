@@ -23,7 +23,7 @@
         <intellij.version>13.0.2</intellij.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <ij.plugin>true</ij.plugin>
-        <INTELLIJ_HOME>C:/Users/RuslanLopez/.IntelliJIdea2019.3/system/plugins-sandbox</INTELLIJ_HOME>
+        <INTELLIJ_HOME>C:\Users\scher\idea\plugins-sandbox</INTELLIJ_HOME>
 <!--        <javafx.systemPath>C:\Program Files\javafx-sdk-11.0.1</javafx.systemPath>-->
         <project.mainclass>org.javapro.regextester.MyToolWindowFactory</project.mainclass>
         <exec.java.bin>${java.home}/bin/java</exec.java.bin>
@@ -156,20 +156,20 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>19.0.2.1</version>
-            <scope>provided</scope>
+            <version>25</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
-            <version>19.0.2.1</version>
-            <scope>provided</scope>
+            <version>25</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
-            <version>19.0.2.1</version>
-            <scope>provided</scope>
+            <version>25</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.ow2.asm</groupId>
@@ -308,6 +308,10 @@
         <repository>
             <id>idea-snapshots</id>
             <url>https://www.jetbrains.com/intellij-repository/snapshots</url>
+        </repository>
+        <repository>
+            <id>jetbrains-marketplace</id>
+            <url>https://jetbrains.com</url>
         </repository>
     </repositories>
 </project>
