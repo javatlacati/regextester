@@ -39,12 +39,7 @@ public class MyToolWindowFactory implements ToolWindowFactory {
             final JFXPanel fxPanel = new JFXPanel();
             Content content = contentFactory.createContent(fxPanel, "", false);
             Platform.setImplicitExit(false);
-            Platform.runLater(new Runnable() {
-                @Override
-                public void run() {
-                    initFX(fxPanel);
-                }
-            });
+            Platform.runLater(() -> initFX(fxPanel));
             final ContentManager contentManager = myToolWindow.getContentManager();
             if (contentManager != null) {
                 contentManager.addContent(content);
@@ -70,16 +65,13 @@ public class MyToolWindowFactory implements ToolWindowFactory {
         webView.setFontSmoothingType(FontSmoothingType.LCD);
         root.getChildren().add(webView);
         URL resource = this.getClass().getResource("index.html");
-        System.out.println(resource);
+        logger.debug("Loading " + resource);
         FXBrowsers.load(webView, resource,
-                new Runnable() {
-                    @Override
-                    public void run() {
-                        try {
-                            DataModel.onPageLoad(new DesktopServices());
-                        } catch (Exception e) {
-                            logger.error(e);
-                        }
+                () -> {
+                    try {
+                        DataModel.onPageLoad(new DesktopServices());
+                    } catch (Exception e) {
+                        logger.error(e);
                     }
                 });
         return (scene);
