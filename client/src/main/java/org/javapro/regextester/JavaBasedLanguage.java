@@ -52,7 +52,10 @@ public enum JavaBasedLanguage {
         }
         throw new IllegalArgumentException("Specified language doesn't exist yet");
     }
-    
+
+    /**
+     * Returns the list of supported languages
+     */
     public static List<JavaBasedLanguage> supportedLanguages(){
         JavaBasedLanguage[] validValues = JavaBasedLanguage.values();
         List<JavaBasedLanguage> result = new ArrayList<>(validValues.length);
