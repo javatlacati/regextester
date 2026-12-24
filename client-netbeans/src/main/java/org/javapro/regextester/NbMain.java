@@ -24,13 +24,13 @@ public class NbMain {
     )
     @OpenHTMLRegistration(
             url = "index.html",
-            displayName = "Open Your Page",
+            displayName = "Open Dukescript RegexpStudio",
             iconBase = "org/javapro/regextester/icon.png"
     )
     @ActionReferences({
-        @ActionReference(path = "Menu/Window")
+        @ActionReference(path = "Menu/Window/IDE Tools", position = 100)
         ,
-        @ActionReference(path = "Toolbars/Games")
+        @ActionReference(path = "Toolbars/RegExp", position = 500)
     })
     public static void onPageLoad() throws Exception {
         Main.onPageLoad(new NbServices());
