@@ -51,7 +51,9 @@ public class MyToolWindowFactory implements ToolWindowFactory {
         }
     }
 
-
+    /**
+     * Embeds the scene into a FXPanel
+     */
     private void initFX(JFXPanel fxPanel) {
         Scene scene = createScene();
         fxPanel.setScene(scene);

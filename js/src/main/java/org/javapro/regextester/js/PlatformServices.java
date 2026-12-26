@@ -21,6 +21,11 @@ public class PlatformServices {
         openWebBrowserImpl(url);
     }
 
+    /**
+     * Opens the provided url in an external web browser
+     *
+     * @param url the URL to be opened
+     */
     @JavaScriptBody(
             args = {"url"}, body
             = "    with (new JavaImporter(java.io, java.net)) {\n"
@@ -41,6 +46,11 @@ public class PlatformServices {
     )
     public static native void openWebBrowserImpl(String url);
 
+    /**
+     * Generates 5 possible values from the provided regex
+     *
+     * @param regexText regular expression string
+     */
     public Set<String> nPossibilities(String regexText) {
         Set<String> allPossibilities = new HashSet<>();
         try {

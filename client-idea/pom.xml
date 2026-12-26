@@ -21,6 +21,7 @@
         <vendor.name>Ruslan Lopez Carro - Java PRO</vendor.name>
         <!-- IntelliJ distribution related properties-->
         <intellij.version>13.0.2</intellij.version>
+        <intellij.platform.version>242.22855.92</intellij.platform.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <ij.plugin>true</ij.plugin>
         <INTELLIJ_HOME>C:\Users\scher\idea\plugins-sandbox</INTELLIJ_HOME>
@@ -29,9 +30,10 @@
         <exec.java.bin>${java.home}/bin/java</exec.java.bin>
         <exec.debug.arg>-Ddebug=false</exec.debug.arg>
         <springloaded.javaagent>-Djavaagent=false</springloaded.javaagent>
-        <dependency.plugin.version>2.3</dependency.plugin.version>
+        <dependency.plugin.version>3.6.1</dependency.plugin.version>
         <comipler.plugin.version>2.5.1</comipler.plugin.version>
         <exec.debug.arg>-Ddebug=false</exec.debug.arg>
+        <javafx.version>27.0.1.1</javafx.version>
     </properties>
 
     <dependencies>
@@ -40,12 +42,16 @@
             <artifactId>client</artifactId>
             <version>${project.version}</version>
             <scope>compile</scope>
-            <!--<exclusions>-->
+            <exclusions>
             <!--<exclusion>-->
             <!--<groupId>org.netbeans.html</groupId>-->
             <!--<artifactId>net.java.html.boot.fx</artifactId>-->
             <!--</exclusion>-->
-            <!--</exclusions>-->
+                <exclusion>
+                    <groupId>dk.brics.automaton</groupId>
+                    <artifactId>automaton</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.netbeans.html</groupId>
@@ -89,7 +95,7 @@
         <dependency>
             <groupId>com.jetbrains.intellij.platform</groupId>
             <artifactId>util</artifactId>
-            <version>242.18561</version>
+            <version>${intellij.platform.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -115,40 +121,55 @@
             <groupId>com.jetbrains.rd</groupId>
             <artifactId>rd-swing</artifactId>
             <version>2024.3.0</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.jetbrains.rd</groupId>
             <artifactId>rd-core</artifactId>
             <version>2026.3.2</version>
-            <scope>runtime</scope>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>commons-logging</groupId>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-stdlib-jdk8</artifactId>
             <version>2.1.0</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-reflect</artifactId>
             <version>2.5.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jetbrains.kotlinx</groupId>
+            <artifactId>kotlinx-coroutines-core-jvm</artifactId>
+            <version>1.7.3</version>
+            <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>com.jetbrains.intellij.platform</groupId>
             <artifactId>core</artifactId>
-            <version>241.19416.15</version>
+            <version>${intellij.platform.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.jetbrains.intellij.platform</groupId>
             <artifactId>core-ui</artifactId>
-            <version>241.19416.15</version>
+            <version>${intellij.platform.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.jetbrains.intellij.platform</groupId>
             <artifactId>ide</artifactId>
-            <version>241.19416.15</version>
+            <version>${intellij.platform.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -156,21 +177,26 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>27.0.1.1</version>
+            <version>${javafx.version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
-            <version>27.0.1.1</version>
+            <version>${javafx.version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
-            <version>27.0.1.1</version>
+            <version>${javafx.version}</version>
             <scope>compile</scope>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.openjfx</groupId>-->
+<!--            <artifactId>jdk-jsobject</artifactId>-->
+<!--            <version>25</version>-->
+<!--        </groupId>-->
         <dependency>
             <groupId>org.ow2.asm</groupId>
             <artifactId>asm</artifactId>
@@ -224,7 +250,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.8.1</version>
                 <executions>
                     <execution>
                         <id>unpack</id>
@@ -232,6 +258,14 @@
                         <goals>
                             <goal>unpack-dependencies</goal>
                         </goals>
+            <configuration>
+                <type>zip</type>
+                <classifier>webpages</classifier>
+                <overWriteIfNewer>true</overWriteIfNewer>
+                <outputDirectory>${project.build.directory}/classes/org/javapro/regextester</outputDirectory>
+                <includes>*/**</includes>
+                <includeGroupIds>${project.groupId}</includeGroupIds>
+            </configuration>
                     </execution>
                     <execution>
                         <id>copy</id>
@@ -254,14 +288,6 @@
                         </configuration>
                     </execution>
                 </executions>
-                <configuration>
-                    <type>zip</type>
-                    <classifier>webpages</classifier>
-                    <overWriteIfNewer>true</overWriteIfNewer>
-                    <outputDirectory>${project.build.directory}/classes/org/javapro/regextester</outputDirectory>
-                    <includes>*/**</includes>
-                    <includeGroupIds>${project.groupId}</includeGroupIds>
-                </configuration>
             </plugin>
             <plugin>
                 <artifactId>maven-assembly-plugin</artifactId>
