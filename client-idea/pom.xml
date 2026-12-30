@@ -120,7 +120,7 @@
         <dependency>
             <groupId>com.jetbrains.rd</groupId>
             <artifactId>rd-swing</artifactId>
-            <version>2024.3.0</version>
+            <version>2026.3.2</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
